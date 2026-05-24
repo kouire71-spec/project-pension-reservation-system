@@ -1,6 +1,6 @@
 package com.kouire71.pension;
 
-import com.kouire71.pension.api.user.repository.MemoryUserRepository;
+import com.kouire71.pension.api.member.repository.MemoryMemberRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
@@ -19,12 +19,12 @@ class PensionApplicationTests {
         ApplicationContext ac = new AnnotationConfigApplicationContext(PensionApplication.class);
 //        ApplicationContext ac = new AnnotationConfigApplicationContext("com.kouire71.pension");
 
-        MemoryUserRepository memoryUserRepository = ac.getBean("memoryUserRepository", MemoryUserRepository.class);
-        MemoryUserRepository memoryUserRepository2 = ac.getBean("memoryUserRepository", MemoryUserRepository.class);
+        MemoryMemberRepository memoryMemberRepository = ac.getBean("memoryUserRepository", MemoryMemberRepository.class);
+        MemoryMemberRepository memoryMemberRepository2 = ac.getBean("memoryUserRepository", MemoryMemberRepository.class);
 
 //        when
 //        then
-        System.out.println(memoryUserRepository == memoryUserRepository2);
+        System.out.println(memoryMemberRepository == memoryMemberRepository2);
     }
 
 }

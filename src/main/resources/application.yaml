@@ -1,3 +1,15 @@
 spring:
   application:
     name: pension
+
+  profiles:
+    active: secret
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/pension_reservation?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: pension_user
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
