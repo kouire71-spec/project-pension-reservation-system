@@ -8,7 +8,9 @@ public interface MemberRepository {
 
     void save(Member member);
 
-    Member findById(Long userId);
+    Member findById(Long memberId);
+
+    Member findByEmail(String memberEmail);
 
     List<Member> findAll();
 }

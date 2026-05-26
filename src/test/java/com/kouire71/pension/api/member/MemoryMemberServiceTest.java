@@ -1,7 +1,7 @@
 package com.kouire71.pension.api.member;
 
 import com.kouire71.pension.api.member.domain.Member;
-import com.kouire71.pension.api.member.dto.CreateMemberRequestDto;
+import com.kouire71.pension.api.member.dto.MemberRequestDto;
 import com.kouire71.pension.api.member.repository.MemoryMemberRepository;
 import com.kouire71.pension.api.member.service.MemberService;
 import org.assertj.core.api.Assertions;
@@ -18,33 +18,33 @@ public class MemoryMemberServiceTest {
         MemoryMemberRepository memoryMemberRepository = new MemoryMemberRepository();
         MemberService memberService = new MemberService(memoryMemberRepository);
 
-        CreateMemberRequestDto curd = new CreateMemberRequestDto("바나나", "testAddress",
+        MemberRequestDto mrd = new MemberRequestDto("바나나", "testAddress",
                 "01011112222", "test@test.com");
 
 //        when
-        Long memberId = memberService.register(curd);
+        Long memberId = memberService.register(mrd);
 
 //        then
         Assertions.assertThat(memberService.findById(memberId).getMemberName()).isEqualTo("바나나");
     }
 
     @Test
-    void 여러회원등록_성공() {
+    void 회원조회_전체_성공() {
 
-        System.out.println("회원등록전체 테스트");
+        System.out.println("회원조회 전체 테스트");
 //        given
         MemoryMemberRepository memoryMemberRepository = new MemoryMemberRepository();
         MemberService memberService = new MemberService(memoryMemberRepository);
 
-        CreateMemberRequestDto curd = new CreateMemberRequestDto("바나나", "testAddress",
+        MemberRequestDto mrd = new MemberRequestDto("바나나", "testAddress",
                 "01011112222", "test@test.com");
 
-        CreateMemberRequestDto curd2 = new CreateMemberRequestDto("바나나2", "testAddress",
+        MemberRequestDto mrd2 = new MemberRequestDto("바나나2", "testAddress",
                 "01011112222", "test@test.com");
 
 //        when
-        memberService.register(curd);
-        memberService.register(curd2);
+        memberService.register(mrd);
+        memberService.register(mrd2);
 
 //        then
         List<Member> result = memoryMemberRepository.findAll();

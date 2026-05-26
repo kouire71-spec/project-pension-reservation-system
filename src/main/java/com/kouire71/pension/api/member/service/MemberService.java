@@ -1,7 +1,7 @@
 package com.kouire71.pension.api.member.service;
 
 import com.kouire71.pension.api.member.domain.Member;
-import com.kouire71.pension.api.member.dto.CreateMemberRequestDto;
+import com.kouire71.pension.api.member.dto.MemberRequestDto;
 import com.kouire71.pension.api.member.dto.MemberListResponseDto;
 import com.kouire71.pension.api.member.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
@@ -17,19 +17,23 @@ public class MemberService {
 
     private final MemberRepository memberRepository;
 
-    public Long register(CreateMemberRequestDto curd) {
+    public Long register(MemberRequestDto mrd) {
 
-        Member member = Member.create(curd.getMemberName(), curd.getAddress(), curd.getPhoneNumber(), curd.getEmail());
+        Member member = Member.create(mrd.getMemberName(), mrd.getAddress(), mrd.getPhoneNumber(), mrd.getEmail());
 
         memberRepository.save(member);
 
         return member.getId();
     }
 
-//    테스트 메서드(DTO 미적용)
-    public Member findById(Long userId) {
+    public Member findById(Long memberId) {
 
-        return memberRepository.findById(userId);
+        return memberRepository.findById(memberId);
+    }
+
+    public Member findByEmail(String memberEmail) {
+
+        return memberRepository.findByEmail(memberEmail);
     }
 
     public List<MemberListResponseDto> findAll() {

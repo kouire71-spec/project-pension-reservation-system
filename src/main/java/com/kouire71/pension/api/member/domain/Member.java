@@ -1,22 +1,26 @@
 package com.kouire71.pension.api.member.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.kouire71.pension.api.reservation.domain.Reservation;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Getter
-@Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Member {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "member_id")
     private Long id;
+
+    @OneToMany(mappedBy = "member")
+    private List<Reservation> reservations = new ArrayList<>();
 
     private String memberName;
 
@@ -26,6 +30,7 @@ public class Member {
 
     private String email;
 
+//    생성 메서드
     public static Member create(String memberName, String address, String phoneNumber, String email) {
         Member member = new Member();
         member.memberName = memberName;
@@ -34,5 +39,10 @@ public class Member {
         member.email = email;
 
         return member;
+    }
+
+//    MemoryMemberRepository sequence
+    public void setMemoryMemberId(Long id) {
+        this.id = id;
     }
 }

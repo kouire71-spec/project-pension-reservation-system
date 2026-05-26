@@ -20,9 +20,16 @@ public class JpaMemberRepository implements MemberRepository {
         em.persist(member);
     }
 
-//    테스트 메서드
     public Member findById(Long memberId) {
+
         return em.find(Member.class, memberId);
+    }
+
+    public Member findByEmail(String memberEmail) {
+
+        return em.createQuery("select m from Member m where m.email = :memberEmail", Member.class)
+                .setParameter("memberEmail", memberEmail)
+                .getSingleResult();
     }
 
     public List<Member> findAll() {

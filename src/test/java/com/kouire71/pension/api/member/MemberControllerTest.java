@@ -12,10 +12,10 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 
+import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-import static org.mockito.BDDMockito.given;
 
 @WebMvcTest(MemberController.class)
 public class MemberControllerTest {
@@ -27,17 +27,18 @@ public class MemberControllerTest {
     private MemberService memberService;
 
     @Test
-    void 회원_등록() throws Exception {
+    void 회원등록_성공() throws Exception {
 
+        System.out.println("회원등록 테스트");
 //        given
         String json = """
-                {
+                    {
                     "memberName": "test",
                     "address": "testAddress",
                     "phoneNumber": "01011112222",
                     "email": "test@test.com"
-                }
-                """;
+                    }
+                    """;
 
 //        when
 //        then
@@ -49,8 +50,9 @@ public class MemberControllerTest {
     }
 
     @Test
-    void 회원_전체조회() throws Exception {
+    void 회원조회_전체_성공() throws Exception {
 
+        System.out.println("회원조회 전체 테스트");
 //        given
         given(memberService.findAll()).willReturn(List.of(
                 new MemberListResponseDto(1L, "김삿갓", "testAddress", "01011112222", "test@test.com"),

@@ -1,12 +1,11 @@
 package com.kouire71.pension.api.member;
 
 import com.kouire71.pension.api.member.domain.Member;
-import com.kouire71.pension.api.member.dto.CreateMemberRequestDto;
+import com.kouire71.pension.api.member.dto.MemberRequestDto;
 import com.kouire71.pension.api.member.dto.MemberListResponseDto;
-import com.kouire71.pension.api.member.repository.MemberRepository;
+import com.kouire71.pension.api.member.repository.MemoryMemberRepository;
 import com.kouire71.pension.api.member.service.MemberService;
 import org.assertj.core.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -35,51 +34,71 @@ public class MemberServiceTest {
 //        MemoryMemberRepository memoryMemberRepository = new MemoryMemberRepository();
 //        MemberService memberService = new MemberService(memoryMemberRepository);
 
-        CreateMemberRequestDto curd = new CreateMemberRequestDto("바나나", "testAddress",
+        MemberRequestDto mrd = new MemberRequestDto("바나나", "testAddress",
                 "01011112222", "test@test.com");
 
 //        when
-        Long memberId = memberService.register(curd);
+        Long memberId = memberService.register(mrd);
 
 //        then
-        Assertions.assertThat(memberService.findById(memberId).getMemberName()).isEqualTo("바나나");
+        Member findMember = memberService.findById(memberId);
+        Assertions.assertThat(findMember.getMemberName()).isEqualTo("바나나");
     }
 
     @Test
     void 회원등록_성공() {
 
         System.out.println("회원등록 테스트");
-        // given
-        CreateMemberRequestDto member = new CreateMemberRequestDto("자두", "testAddress",
+//        given
+        MemberRequestDto member = new MemberRequestDto("자두", "testAddress",
                 "01011112222", "test@test.com");
 
-        // when
+//        when
         Long memberId = memberService.register(member);
 //        persist 시점에 id값을 확보하므로 transaction rollback과 상관없이 id값은 증가한다
         System.out.println("memberId = " + memberId);
 
-        // then
+//        then
         Member findMember = memberService.findById(memberId);
         Assertions.assertThat(findMember.getMemberName()).isEqualTo("자두");
     }
 
     @Test
-    void 여러회원등록_성공() {
-        // given
-        CreateMemberRequestDto member = new CreateMemberRequestDto("자두", "testAddress",
+    void 회원조회_이메일_성공() {
+
+        System.out.println("회원조회 이메일 테스트");
+//        given
+        MemoryMemberRepository memoryMemberRepository = new MemoryMemberRepository();
+        MemberService memberService = new MemberService(memoryMemberRepository);
+
+        MemberRequestDto mrd = new MemberRequestDto("키위", "testAddress",
+                "01011112222", "키위@키위.com");
+
+//        when
+        memberService.register(mrd);
+
+//        then
+        Member result = memberService.findByEmail("키위@키위.com");
+        Assertions.assertThat(result.getEmail()).isEqualTo("키위@키위.com");
+    }
+
+    @Test
+    void 회원조회_전체_성공() {
+
+        System.out.println("회원조회 전체 테스트");
+//        given
+        MemberRequestDto mrd = new MemberRequestDto("호두", "testAddress",
                 "01011112222", "test@test.com");
-        CreateMemberRequestDto member2 = new CreateMemberRequestDto("자두2", "testAddress",
+        MemberRequestDto mrd2 = new MemberRequestDto("호두2", "testAddress",
                 "01011112222", "test@test.com");
 
-        // when
-        List<MemberListResponseDto> beforeResult = memberService.findAll();
+//        when
+        memberService.register(mrd);
+        memberService.register(mrd2);
 
-        memberService.register(member);
-        memberService.register(member2);
+        List<MemberListResponseDto> result = memberService.findAll();
 
-        List<MemberListResponseDto> afterResult = memberService.findAll();
-
-        // then
-        assertThat(afterResult.size()).isEqualTo(beforeResult.size() + 2);
+//        then
+        assertThat(result.size()).isEqualTo(2);
     }
 }
