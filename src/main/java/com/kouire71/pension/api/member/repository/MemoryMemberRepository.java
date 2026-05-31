@@ -32,11 +32,9 @@ public class MemoryMemberRepository implements MemberRepository {
 
         List<Member> members = new ArrayList<>(memberMap.values());
 
-        Member findMember = members.stream().filter(member -> member.getEmail().equals(memberEmail))
+        return members.stream().filter(member -> member.getEmail().equals(memberEmail))
                 .findFirst()
                 .orElseThrow(() -> new IllegalStateException("해당 이메일 없음"));
-
-        return findMember;
     }
 
     public List<Member> findAll() {

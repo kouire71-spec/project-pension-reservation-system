@@ -42,7 +42,7 @@ public class MemberControllerTest {
 
 //        when
 //        then
-        mockMvc.perform(post("/api/members/new")
+        mockMvc.perform(post("/api/members")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json))
                 .andDo(print())

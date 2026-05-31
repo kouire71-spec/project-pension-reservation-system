@@ -64,13 +64,26 @@ public class MemberServiceTest {
     }
 
     @Test
+    void 회원조회_식별자_성공() {
+
+        System.out.println("회원조회 식별자 테스트");
+//        given
+        MemberRequestDto mrd = new MemberRequestDto("키위", "testAddress",
+                "01011112222", "키위@키위.com");
+
+//        when
+        memberService.register(mrd);
+
+//        then
+        Member result = memberService.findById(1L);
+        Assertions.assertThat(result.getId()).isEqualTo(1L);
+    }
+
+    @Test
     void 회원조회_이메일_성공() {
 
         System.out.println("회원조회 이메일 테스트");
 //        given
-        MemoryMemberRepository memoryMemberRepository = new MemoryMemberRepository();
-        MemberService memberService = new MemberService(memoryMemberRepository);
-
         MemberRequestDto mrd = new MemberRequestDto("키위", "testAddress",
                 "01011112222", "키위@키위.com");
 

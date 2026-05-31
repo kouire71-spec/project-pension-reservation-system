@@ -15,7 +15,7 @@ public class MemberController {
 
     private final MemberService memberService;
 
-    @PostMapping("/members/new")
+    @PostMapping("/members")
     public String register(@RequestBody MemberRequestDto mrd) {
 
         memberService.register(mrd);

@@ -27,7 +27,13 @@ public class ReservationService {
         Member member = memberService.findByEmail(rrd.getMemberEmail());
 
 //        예약충돌 체크 로직
+
         LocalDate today = LocalDate.now();
+
+        if(rrd.getCheckInDate().isBefore(today)) {
+
+            throw new IllegalStateException("예약 날짜를 다시 확인해주세요.");
+        }
 
         if(rrd.getCheckInDate().isEqual(today)) {
 
@@ -39,6 +45,9 @@ public class ReservationService {
 
             throw new IllegalStateException("체크아웃은 체크인 이후여야 합니다.");
         }
+
+        /*
+        메모리 검증 방식(매번 전체를 조회 / n+1 위험)
 
         List<Reservation> findAll = jpaReservationRepository.findAll();
 
@@ -55,6 +64,13 @@ public class ReservationService {
                 throw new IllegalStateException("이미 예약된 날짜입니다.");
             }
         }
+         */
+
+        boolean exists = jpaReservationRepository.verification(rrd.getCheckInDate(), rrd.getCheckOutDate());
+
+        if(exists) {
+            throw new IllegalStateException("이미 예약된 날짜입니다.");
+        }
 
         Reservation reservation = Reservation.create(member, rrd.getCheckInDate(), rrd.getCheckOutDate());
 
@@ -68,6 +84,12 @@ public class ReservationService {
         return jpaReservationRepository.findById(reservationId);
     }
 
+    /*
+    member_id 1 member_id 2 예약을 각각 두개씩 등록 후 전체 조회 시 select쿼리는 각각 한번씩 나간건
+    처음 select로 Member 엔티티를 끌고 왔을때 이미 1차 캐시에 엔티티가 존재했기 때문에 DB조회를 거치지 않고 캐시에서 가져온것
+    N+1은 "엔티티 개수" 기준이 아니라 "고유 ID 개수" 기준으로 터진다
+    JPA는 같은 PK면 무조건 1차 캐시에서 재사용한다
+     */
     public List<ReservationResponseDto> findAll() {
 
         List<Reservation> reservations = jpaReservationRepository.findAll();
@@ -80,5 +102,26 @@ public class ReservationService {
                 reservation.getCheckOutDate(),
                 reservation.getStatus()
         )).toList();
+    }
+
+    /*
+    public List<ReservationResponseDto> findAllWithMember() {
+
+        List<Reservation> reservations = jpaReservationRepository.findAllWithMember();
+
+        return reservations.stream().map( reservation -> new ReservationResponseDto(
+                reservation.getId(),
+                reservation.getMember().getMemberName(),
+                reservation.getMember().getEmail(),
+                reservation.getCheckInDate(),
+                reservation.getCheckOutDate(),
+                reservation.getStatus()
+        )).toList();
+    }
+     */
+
+    public List<ReservationResponseDto> findAllDto() {
+
+        return jpaReservationRepository.findAllDto();
     }
 }

@@ -12,4 +12,12 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create
-    show-sql: true
+#    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true                # sql 줄바꿈 설정
+
+logging:
+  level:
+    org.hibernate.SQL: debug            # 실행되는 sql 출력
+    org.hibernate.orm.jdbc.bind: trace  # 실제 값 출력

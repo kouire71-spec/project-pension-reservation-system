@@ -15,7 +15,7 @@ public class ReservationController {
 
     private final ReservationService reservationService;
 
-    @PostMapping("/reservation/new")
+    @PostMapping("/reservation")
     public String reserve(@RequestBody ReservationRequestDto rrd) {
 
         reservationService.reserve(rrd);
@@ -26,6 +26,6 @@ public class ReservationController {
     @GetMapping("/reservation")
     public List<ReservationResponseDto> findAll() {
 
-        return reservationService.findAll();
+        return reservationService.findAllDto();
     }
 }

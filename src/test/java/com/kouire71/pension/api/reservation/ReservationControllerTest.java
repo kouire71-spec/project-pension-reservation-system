@@ -45,7 +45,7 @@ public class ReservationControllerTest {
 
 //        when
 //        then
-        mockMvc.perform(post("/api/reservation/new")
+        mockMvc.perform(post("/api/reservation")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
                 .andDo(print())
@@ -57,7 +57,7 @@ public class ReservationControllerTest {
 
         System.out.println("예약조회 전체 테스트");
 //        given
-        given(reservationService.findAll()).willReturn(List.of(
+        given(reservationService.findAllDto()).willReturn(List.of(
                 new ReservationResponseDto(1L, "귤", "귤@귤.com", LocalDate.of(2029,6,1), LocalDate.of(2029,6,2), ReservationStatus.RESERVED),
                 new ReservationResponseDto(2L, "귤", "귤@귤.com", LocalDate.of(2029,6,2), LocalDate.of(2026,6,3), ReservationStatus.RESERVED)
         ));

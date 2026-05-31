@@ -71,6 +71,28 @@ public class ReservationServiceTest {
     }
 
     @Test
+    void 예약등록_날짜과거_실패() {
+
+        System.out.println("예약등록 날짜과거 테스트");
+//        given
+        MemberRequestDto member = new MemberRequestDto("앵두", "testAddress",
+                "01011112222", "앵두@앵두.com");
+
+        memberService.register(member);
+
+        LocalDate checkInDate = LocalDate.now().minusDays(1);
+        LocalDate checkOutDate = LocalDate.now();
+
+        ReservationRequestDto rrd = new ReservationRequestDto("앵두@앵두.com", checkInDate, checkOutDate);
+
+//        when
+//        then
+        org.junit.jupiter.api.Assertions.assertThrows(
+                IllegalStateException.class,
+                () -> reservationService.reserve(rrd));
+    }
+
+    @Test
     void 예약등록_날짜당일_실패() {
 
         System.out.println("예약등록 날짜당일 테스트");
@@ -80,8 +102,30 @@ public class ReservationServiceTest {
 
         memberService.register(member);
 
-        LocalDate checkInDate = LocalDate.of(2026, 5, 26);
-        LocalDate checkOutDate = LocalDate.of(2026, 5, 27);
+        LocalDate checkInDate = LocalDate.now();
+        LocalDate checkOutDate = checkInDate.plusDays(1);
+
+        ReservationRequestDto rrd = new ReservationRequestDto("앵두@앵두.com", checkInDate, checkOutDate);
+
+//        when
+//        then
+        org.junit.jupiter.api.Assertions.assertThrows(
+                IllegalStateException.class,
+                () -> reservationService.reserve(rrd));
+    }
+
+    @Test
+    void 예약등록_날짜역전_실패() {
+
+        System.out.println("예약등록 날짜역전 테스트");
+//        given
+        MemberRequestDto member = new MemberRequestDto("앵두", "testAddress",
+                "01011112222", "앵두@앵두.com");
+
+        memberService.register(member);
+
+        LocalDate checkInDate = LocalDate.now();
+        LocalDate checkOutDate = checkInDate.minusDays(1);
 
         ReservationRequestDto rrd = new ReservationRequestDto("앵두@앵두.com", checkInDate, checkOutDate);
 
@@ -145,7 +189,7 @@ public class ReservationServiceTest {
         reservationService.reserve(rrd);
         reservationService.reserve(rrd2);
 
-        List<ReservationResponseDto> result = reservationService.findAll();
+        List<ReservationResponseDto> result = reservationService.findAllDto();
 
 //        then
         assertThat(result.size()).isEqualTo(2);
