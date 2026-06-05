@@ -2,7 +2,6 @@ package com.kouire71.pension.api.reservation.dto;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.kouire71.pension.api.member.domain.Member;
 import com.kouire71.pension.api.reservation.domain.ReservationStatus;
 import lombok.Getter;
 
@@ -25,13 +24,12 @@ public class ReservationResponseDto {
 
     private ReservationStatus status;
 
-    @JsonCreator
-    public ReservationResponseDto(@JsonProperty("id") Long id,
-                                  @JsonProperty("memberName") String memberName,
-                                  @JsonProperty("memberEmail") String memberEmail,
-                                  @JsonProperty("checkInDate") LocalDate checkInDate,
-                                  @JsonProperty("checkOutDate") LocalDate checkOutDate,
-                                  @JsonProperty("status") ReservationStatus status
+    public ReservationResponseDto(Long id,
+                                  String memberName,
+                                  String memberEmail,
+                                  LocalDate checkInDate,
+                                  LocalDate checkOutDate,
+                                  ReservationStatus status
     ) {
         this.id = id;
         this.memberName = memberName;

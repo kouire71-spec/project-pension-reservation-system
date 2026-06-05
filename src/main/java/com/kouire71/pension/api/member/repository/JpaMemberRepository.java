@@ -1,6 +1,7 @@
 package com.kouire71.pension.api.member.repository;
 
 import com.kouire71.pension.api.member.domain.Member;
+import com.kouire71.pension.api.reservation.repository.JpaReservationRepository;
 import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Primary;

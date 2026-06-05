@@ -24,6 +24,13 @@ public class ReservationService {
 
     public Long reserve(ReservationRequestDto rrd) {
 
+        /*
+        비관적 락
+        반드시 읽기 전에 락을 잡아야 한다 락 이전에 실행된 로직은 보호받지 못하기에
+        락이 걸렸다고해도 다른곳에서 이미 검증을 마쳤다면 락대기 후 똑같이 저장에 성공하게된다
+         */
+        jpaReservationRepository.lock();
+
         Member member = memberService.findByEmail(rrd.getMemberEmail());
 
 //        예약충돌 체크 로직

@@ -24,12 +24,19 @@ public class JpaReservationRepository {
 
     /*
     락은 지정한 행(row)에만 적용된다 예컨데 em.find()로 특정 방을 잠금했을 경우 em.find()로 같은 방을 호출하는 다른 모든 트랜잭션은 대기상태가 된다
-    로직 접근 자체가 차단된 것이지 그 방의 id값을 fk로 가지는 예약 행이 락이 되는 그런 전파 방식이 아님!
+    로직 접근 자체가 차단된 것이지 그 방의 id값을 fk로 가지는 예약 행이 락이 되는 ~ 그런 전파 방식이 아님
     테스트시 같은 트랜잭션 내에서는 락을 다시 잡을 수 있음(재진입 가능) 동시성 상황에서만 문제 발생, commit시 락해제
      */
+
+    public void lock() {
+
+        em.find(ReservationLock.class, 1L, LockModeType.PESSIMISTIC_WRITE);
+    }
+
     public boolean verification(LocalDate checkIn, LocalDate checkOut) {
 
-        ReservationLock lock = em.find(ReservationLock.class,1L, LockModeType.PESSIMISTIC_WRITE);
+//        ReservationLock lock = em.find(ReservationLock.class,1L, LockModeType.PESSIMISTIC_WRITE);
+//        -> 검증이 락보다 먼저 실행되기에 락 → 검증 → 저장이 완전히 직렬화되도록 해야 함
 
 //        1L은 단순한 값 반환이다
         List<Long> result = em.createQuery("""
@@ -41,7 +48,7 @@ public class JpaReservationRepository {
                 .setParameter("checkIn", checkIn)
                 .setParameter("checkOut", checkOut)
                 .setMaxResults(1)
-//                .setLockMode(LockModeType.PESSIMISTIC_WRITE) -> 이 구조는 충돌이 없으면 락자체가 성립되지 않음
+//                .setLockMode(LockModeType.PESSIMISTIC_WRITE) -> 충돌이 없으면 락자체가 성립되지 않음
                 .getResultList();
 
         return !result.isEmpty();

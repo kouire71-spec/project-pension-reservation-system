@@ -20,13 +20,12 @@ public class MemberListResponseDto {
 
     private final String email;
 
-    @JsonCreator
     public MemberListResponseDto(
-            @JsonProperty("id") Long id,
-            @JsonProperty("memberName") String memberName,
-            @JsonProperty("address") String address,
-            @JsonProperty("phoneNumber") String phoneNumber,
-            @JsonProperty("email") String email
+            Long id,
+            String memberName,
+            String address,
+            String phoneNumber,
+            String email
     ) {
         this.id = id;
         this.memberName = memberName;
