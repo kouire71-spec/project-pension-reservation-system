@@ -6,6 +6,7 @@ import com.kouire71.pension.api.reservation.domain.Reservation;
 import com.kouire71.pension.api.reservation.dto.ReservationRequestDto;
 import com.kouire71.pension.api.reservation.dto.ReservationResponseDto;
 import com.kouire71.pension.api.reservation.repository.JpaReservationRepository;
+import com.kouire71.pension.api.reservation.repository.ReservationLockRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +19,8 @@ import java.util.List;
 @Transactional
 public class ReservationService {
 
+    private final ReservationLockRepository reservationLockRepository;
+
     private final JpaReservationRepository jpaReservationRepository;
 
     private final MemberService memberService;
@@ -29,7 +32,7 @@ public class ReservationService {
         반드시 읽기 전에 락을 잡아야 한다 락 이전에 실행된 로직은 보호받지 못하기에
         락이 걸렸다고해도 다른곳에서 이미 검증을 마쳤다면 락대기 후 똑같이 저장에 성공하게된다
          */
-        jpaReservationRepository.lock();
+        reservationLockRepository.lock();
 
         Member member = memberService.findByEmail(rrd.getMemberEmail());
 
@@ -96,7 +99,7 @@ public class ReservationService {
     처음 select로 Member 엔티티를 끌고 왔을때 이미 1차 캐시에 엔티티가 존재했기 때문에 DB조회를 거치지 않고 캐시에서 가져온것
     N+1은 "엔티티 개수" 기준이 아니라 "고유 ID 개수" 기준으로 터진다
     JPA는 같은 PK면 무조건 1차 캐시에서 재사용한다
-     */
+
     public List<ReservationResponseDto> findAll() {
 
         List<Reservation> reservations = jpaReservationRepository.findAll();
@@ -110,6 +113,7 @@ public class ReservationService {
                 reservation.getStatus()
         )).toList();
     }
+     */
 
     /*
     public List<ReservationResponseDto> findAllWithMember() {

@@ -22,17 +22,6 @@ public class JpaReservationRepository {
         em.persist(reservation);
     }
 
-    /*
-    락은 지정한 행(row)에만 적용된다 예컨데 em.find()로 특정 방을 잠금했을 경우 em.find()로 같은 방을 호출하는 다른 모든 트랜잭션은 대기상태가 된다
-    로직 접근 자체가 차단된 것이지 그 방의 id값을 fk로 가지는 예약 행이 락이 되는 ~ 그런 전파 방식이 아님
-    테스트시 같은 트랜잭션 내에서는 락을 다시 잡을 수 있음(재진입 가능) 동시성 상황에서만 문제 발생, commit시 락해제
-     */
-
-    public void lock() {
-
-        em.find(ReservationLock.class, 1L, LockModeType.PESSIMISTIC_WRITE);
-    }
-
     public boolean verification(LocalDate checkIn, LocalDate checkOut) {
 
 //        ReservationLock lock = em.find(ReservationLock.class,1L, LockModeType.PESSIMISTIC_WRITE);
@@ -60,9 +49,9 @@ public class JpaReservationRepository {
     }
 
     /*
-    이시점에 member_id 컬럼을 가져옴 Member 엔티티는 프록시로 세팅됨 프록시 안에 member_id가 존재
+    이시점에 member_id 컬럼을 가져온다 Member 엔티티는 프록시로 세팅되며 프록시 안에 member_id가 존재
     그러므로 reservation.getMember().getId();까지는 가능
-    실제 Member 조회시 쿼리와 함께 프록시가 진짜 엔티티 초기화됨
+    실제 Member 조회시 쿼리와 함께 프록시가 진짜 엔티티로 초기화됨
      */
     public List<Reservation> findAll() {
 
@@ -83,7 +72,7 @@ public class JpaReservationRepository {
 
     /*
     필요한 데이터를 조회만 하는 목적이라면 dto로 바로 조회하는것이 성능 최적화에 도움이됨
-    Fetch Join = "객체 그래프 가져오기" / DTO 조회 = "데이터만 가져오기"
+    JOIN FETCH = "객체 그래프 가져오기" / DTO 조회 = "데이터만 가져오기"
      */
     public List<ReservationResponseDto> findAllDto() {
         return em.createQuery(

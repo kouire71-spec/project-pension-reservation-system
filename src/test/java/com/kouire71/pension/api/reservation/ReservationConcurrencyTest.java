@@ -89,6 +89,6 @@ void init() {
 
         System.out.println("예약 개수 = " + reservations.size());
 
-        assertThat(reservations.size()).isEqualTo(1); // 핵심
+        assertThat(reservations.size()).isEqualTo(1);
     }
 }

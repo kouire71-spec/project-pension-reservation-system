@@ -26,8 +26,10 @@ public class MemberServiceTest {
     @Test
     void 회원등록_스프링부트_성공() {
 
-        /* 스프링 부트 테스트를 통해 메모리 레포지토리(@Primary)와 서비스 클래스를 의존관계 주입받을 경우
-        @Entity @Transactional Entity manager을 비롯한 Jpa가 적용되지 않을뿐 스프링 컨테이너는 정상동작함을 확인 */
+        /*
+        스프링 부트 테스트를 통해 메모리 레포지토리(@Primary)와 서비스 클래스를 의존관계 주입받을 경우
+        @Entity @Transactional Entity manager을 비롯한 Jpa가 적용되지 않을뿐 스프링 컨테이너는 정상동작함을 확인
+         */
 
         System.out.println("회원등록 스프링 & 메모리 레포지토리 테스트");
 //        given
@@ -50,8 +52,8 @@ public class MemberServiceTest {
 
         System.out.println("회원등록 테스트");
 //        given
-        MemberRequestDto member = new MemberRequestDto("자두", "testAddress",
-                "01011112222", "test@test.com");
+        MemberRequestDto member = new MemberRequestDto("키위", "testAddress",
+                "01011112222", "키위@키위.com");
 
 //        when
         Long memberId = memberService.register(member);
@@ -60,7 +62,7 @@ public class MemberServiceTest {
 
 //        then
         Member findMember = memberService.findById(memberId);
-        Assertions.assertThat(findMember.getMemberName()).isEqualTo("자두");
+        Assertions.assertThat(findMember.getMemberName()).isEqualTo("키위");
     }
 
     @Test
@@ -100,10 +102,10 @@ public class MemberServiceTest {
 
         System.out.println("회원조회 전체 테스트");
 //        given
-        MemberRequestDto mrd = new MemberRequestDto("호두", "testAddress",
-                "01011112222", "test@test.com");
-        MemberRequestDto mrd2 = new MemberRequestDto("호두2", "testAddress",
-                "01011112222", "test@test.com");
+        MemberRequestDto mrd = new MemberRequestDto("키위", "testAddress",
+                "01011112222", "키위@키위.com");
+        MemberRequestDto mrd2 = new MemberRequestDto("키위2", "testAddress",
+                "01011112222", "키위2@키위2.com");
 
 //        when
         memberService.register(mrd);
