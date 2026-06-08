@@ -6,7 +6,6 @@
 
 ## 기술 스택
 
-### Backend
 Spring Boot : 백엔드 어플리케이션 개발  
 Spring Web(MVC) : REST API 구현  
 Spring Data JPA(Hibernate) : 데이터베이스 ORM 처리  
